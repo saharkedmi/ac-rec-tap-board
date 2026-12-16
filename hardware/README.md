@@ -140,3 +140,19 @@ Needs KiCad 10 (per-user install path is the default; override with `KICAD_DIR`)
 bash hardware/tools/build.sh             # everything: schematic, ERC, place, route, DRC, fab files, renders, BOM
 bash hardware/tools/build.sh --no-export # stop after the checks
 ```
+
+## Cost estimate, 10 boards (2026-12-16)
+
+The PCB price is from JLCPCB's online quote (23 x 43.3 mm, 2 layers, 1.6 mm, green, HASL, qty 10). The
+assembly lines are estimates from JLC's published fee structure: the exact figure appears only after the
+Gerbers, BOM and CPL are uploaded.
+
+| Item | USD |
+|---|---|
+| PCB, 10 pcs (quoted) | 5.20 |
+| Standard PCBA setup + stencil (est.) | ~27 |
+| Extended-part loading fee, 9 parts x $3 (est.) | 27 |
+| Components, 10 sets + attrition (BOM.md) | ~42 |
+| J1 through-hole soldering (est.) | ~4 |
+| Shipping UPS Express Saver DDP (quoted for the bare PCB, 0.16 kg; more with assembly) | ~25-35 |
+| **Total** | **~130, about $13 per board** |
