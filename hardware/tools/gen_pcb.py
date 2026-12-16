@@ -136,6 +136,8 @@ def build() -> None:
             f = fp.GetField(k) if hasattr(fp, "GetField") else fp.GetFieldByName(k)
             f.SetVisible(False)
             f.SetLayer(pn.F_Fab)
+        if p["fields"].get("DNP"):
+            fp.SetDNP(True)
         if ref == "J2":  # solid zone connection for the narrow USB GND pads
             for pd in fp.Pads():
                 pd.SetLocalZoneConnection(pn.ZONE_CONNECTION_FULL)

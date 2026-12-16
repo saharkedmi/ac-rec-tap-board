@@ -28,7 +28,7 @@ EDGE = 0.32           # copper to board edge
 VIA_D, VIA_DRILL = 0.6, 0.3
 HOLE_GAP = 0.5        # hole edge to hole edge
 VIA_COST = 30.0       # in grid steps
-POWER = {"+5V_IN": 0.4, "+5V_SW": 0.4, "+5V_SYS": 0.4, "VBUS": 0.3, "+3V3": 0.4}
+POWER = {"+5V_IN": 0.4, "+5V_SYS": 0.4, "VBUS": 0.3, "+3V3": 0.4}
 SIGNAL_W = 0.25
 ANT_Y = -7.1          # module antenna keep-out (footprint rule area) for y < ANT_Y
 MODULE = (-9.8, -7.2, 9.8, 7.2)  # module body: top-layer routing under it costs more
@@ -406,7 +406,7 @@ def stitch_gnd():
 
 
 DEFAULT_ORDER = ["USB_DP", "USB_DM", "VBUS", "CC1", "CC2", "EN", "BOOT", "IO8", "RX", "TX", "IO2", "LED", "TXD0", "RXD0",
-                 "+3V3", "+5V_SYS", "+5V_IN", "+5V_SW", "VBUS", "REC", "PWR_EN", "CT", "GATE",
+                 "+3V3", "+5V_SYS", "+5V_IN", "VBUS", "REC", "GATE",
                  "CC1", "CC2", "LED_A"]
 
 if __name__ == "__main__":

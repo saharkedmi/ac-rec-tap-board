@@ -38,9 +38,13 @@ def unit_price(code, n):
 
 order = lambda r: (re.match(r"[A-Z]+", r).group(), int(re.search(r"\d+", r).group()))
 groups: "OrderedDict[tuple, list]" = OrderedDict()
+dnp = {}
 for ref in sorted(parts, key=order):
     p = parts[ref]
     if ref.startswith("TP"):
+        continue
+    if p["fields"].get("DNP"):
+        dnp[ref] = p
         continue
     key = (p["value"], p["fp"].split(":")[1], p["fields"].get("LCSC", ""), p["fields"].get("MPN", ""))
     groups.setdefault(key, []).append(ref)
@@ -67,7 +71,7 @@ with open(pos_csv, encoding="utf-8") as f, open(fab / f"{N}-cpl-jlc.csv", "w", n
     w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
     for row in r:
         ref = row["Ref"]
-        if ref.startswith("TP"):
+        if ref.startswith("TP") or ref in dnp:
             continue
         rot = float(row["Rot"])
         for pat, off in ROT:
@@ -109,11 +113,20 @@ JLC assembly files: [`fab/{N}-bom-jlc.csv`](fab/{N}-bom-jlc.csv) (PCB antenna) o
 """ + "\n".join(rows) + f"""
 
 - Parts per board: **{sum(len(v) for v in groups.values())}** placements, **{len(groups)}** line items, all on the top side.
-  J1 is through-hole (JLC solders it; or leave it out and solder it by hand).
 - Components per board: about **${total:.2f}** with the PCB-antenna module.
   The U.FL module costs ${u_ufl - u_pcb:+.2f} more per board.
-- Extended parts: **{len(ext)}** unique ({len(ext)} x $3 setup per order with JLC standard PCBA).
+- Extended parts: **{len(ext)}** unique ({", ".join(sorted(prices[c]["mpn"] for c in ext))}). With JLC **Economic** PCBA
+  each costs about $3 per order (feeder fee); basic parts cost nothing extra.
 - TP1-TP6 are bare test pads on the bottom side, not parts.
+
+## On the board, not assembled by JLC
+
+| Ref | Value | MPN | LCSC | Why |
+|---|---|---|---|---|
+""" + "\n".join(f"| {r} | {p['value']} | {p['fields'].get('MPN','')} | [{p['fields'].get('LCSC','')}](https://jlcpcb.com/partdetail/{p['fields'].get('LCSC','')}) | {p['fields'].get('Note','')} |" for r, p in dnp.items()) + f"""
+
+To have JLC fit one of them, add its row to the BOM CSV (Comment, Designator, Footprint, LCSC) and its line from
+`fab/{N}-pos.csv` to the CPL. J1 is through-hole, so that also adds JLC's hand-soldering fee.
 
 ## Antenna variants
 

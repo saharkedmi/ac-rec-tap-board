@@ -11,34 +11,38 @@ JLC assembly files: [`fab/ac-rec-tap-board-bom-jlc.csv`](fab/ac-rec-tap-board-bo
 
 | Qty | Ref | Value | Footprint | MPN | LCSC | JLC type | Stock | USD/pc | Notes |
 |---:|---|---|---|---|---|---|---:|---:|---|
-| 1 | C1 | 22u | `C_0805_2012Metric` | CL21A226MAQNNNE | [C45783](https://jlcpcb.com/partdetail/C45783) | basic | 3767364 | 0.0737 | reservoir; inrush limited by U2 soft start |
+| 1 | C1 | 22u | `C_0805_2012Metric` | CL21A226MAQNNNE | [C45783](https://jlcpcb.com/partdetail/C45783) | basic | 3767364 | 0.0737 | reservoir |
 | 2 | C2 C6 | 10u | `C_0805_2012Metric` | CL21A106KAYNNNE | [C15850](https://jlcpcb.com/partdetail/C15850) | basic | 5282612 | 0.0220 |  |
-| 1 | C4 | 2n2 | `C_0603_1608Metric` | 0603B222K500NT | [C1604](https://jlcpcb.com/partdetail/C1604) | basic | 749011 | 0.0043 | CT: ~5.4 ms rise at 5 V |
 | 2 | C5 C7 | 100n | `C_0402_1005Metric` | CL05B104KO5NNNC | [C1525](https://jlcpcb.com/partdetail/C1525) | basic | 31660574 | 0.0021 |  |
-| 1 | C9 | 1u | `C_0402_1005Metric` | CL05A105KA5NQNC | [C52923](https://jlcpcb.com/partdetail/C52923) | basic | 11420565 | 0.0046 | EN delay ~10 ms |
+| 1 | C9 | 10u | `C_0402_1005Metric` | CL05A106MQ5NUNC | [C15525](https://jlcpcb.com/partdetail/C15525) | basic | 7201907 | 0.0189 | EN delay ~100 ms: clean boot on the AC's slow 5 V ramp (v1 field fix) |
 | 1 | D1 | BAT54WS | `D_SOD-323` | BAT54WS | [C22629](https://jlcpcb.com/partdetail/C22629) | extended | 27003 | 0.0242 | cathode on REC: never loads the line |
-| 1 | D2 | PESD5V0S1BA | `D_SOD-323` | PESD5V0S1BA | [C2827694](https://jlcpcb.com/partdetail/C2827694) | extended | 996901 | 0.0357 | ESD on the wire that leaves the board |
 | 2 | D3 D4 | B5819W | `D_SOD-123` | B5819W SL | [C8598](https://jlcpcb.com/partdetail/C8598) | basic | 1630269 | 0.0235 |  |
-| 1 | D5 | green | `LED_0603_1608Metric` | KT-0603G | [C12624](https://jlcpcb.com/partdetail/C12624) | extended | 410490 | 0.0118 | status LED, GPIO10 high = on |
-| 1 | J1 | AC tap | `JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical` | XH-3A (JST B3B-XH-A compatible) | [C2316](https://jlcpcb.com/partdetail/C2316) | extended | 183723 | 0.0111 | 1=+5V 2=REC 3=GND |
+| 1 | D5 | green | `LED_0805_2012Metric` | KT-0805G | [C2297](https://jlcpcb.com/partdetail/C2297) | basic | 3409785 | 0.0163 | status LED, GPIO10 high = on |
 | 1 | J2 | USB-C | `USB_C_Receptacle_HRO_TYPE-C-31-M-12` | HRO TYPE-C-31-M-12 | [C165948](https://jlcpcb.com/partdetail/C165948) | extended | 174950 | 0.1861 |  |
 | 1 | Q1 | 2N7002 | `SOT-23` | 2N7002 | [C8545](https://jlcpcb.com/partdetail/C8545) | basic | 4823417 | 0.0151 | open-drain injection on REC |
 | 5 | R1 R3 R4 R5 R6 | 10k | `R_0402_1005Metric` | 0402WGF1002TCE | [C25744](https://jlcpcb.com/partdetail/C25744) | basic | 32321602 | 0.0009 |  |
-| 1 | R2 | 100 | `R_0402_1005Metric` | 0402WGF1000TCE | [C25076](https://jlcpcb.com/partdetail/C25076) | basic | 8979155 | 0.0011 |  |
-| 1 | R8 | 1k | `R_0402_1005Metric` | 0402WGF1001TCE | [C11702](https://jlcpcb.com/partdetail/C11702) | basic | 22482523 | 0.0010 |  |
+| 2 | R2 R8 | 100 | `R_0402_1005Metric` | 0402WGF1000TCE | [C25076](https://jlcpcb.com/partdetail/C25076) | basic | 8979155 | 0.0011 |  |
 | 2 | R9 R10 | 5k1 | `R_0402_1005Metric` | 0402WGF5101TCE | [C25905](https://jlcpcb.com/partdetail/C25905) | basic | 9540101 | 0.0008 |  |
 | 1 | SW1 | BOOT | `SW_SPST_TS-1088-xR020` | TS-1088-AR02016 | [C720477](https://jlcpcb.com/partdetail/C720477) | basic | 1119335 | 0.0502 | hold while plugging USB = download mode |
 | 1 | U1 | ESP32-C3-WROOM-02-N4 | `ESP32-C3-WROOM-02_JLC` | ESP32-C3-WROOM-02-N4 (external antenna: ESP32-C3-WROOM-02U-N4, LCSC C2926676) | [C2934560](https://jlcpcb.com/partdetail/C2934560) | extended | 13012 | 2.6375 | GPIO4 = remote_receiver, GPIO5 = remote_transmitter |
-| 1 | U2 | TPS22918DBV | `SOT-23-6` | TPS22918DBVR | [C131941](https://jlcpcb.com/partdetail/C131941) | extended | 13669 | 0.3391 |  |
-| 1 | U3 | APX809-44 | `SOT-23` | APX809-44SAG-7 (alt: LM809M3X-4.38) | [C460663](https://jlcpcb.com/partdetail/C460663) | extended | 362 | 0.2785 | push-pull active-low RESET, 4.38 V, 240 ms |
 | 1 | U4 | AP2112K-3.3 | `SOT-23-5` | AP2112K-3.3TRG1 | [C23380830](https://jlcpcb.com/partdetail/C23380830) | extended | 93486 | 0.1108 | 600 mA LDO |
 
-- Parts per board: **29** placements, **21** line items, all on the top side.
-  J1 is through-hole (JLC solders it; or leave it out and solder it by hand).
-- Components per board: about **$3.89** with the PCB-antenna module.
+- Parts per board: **24** placements, **15** line items, all on the top side.
+- Components per board: about **$3.24** with the PCB-antenna module.
   The U.FL module costs $+0.21 more per board.
-- Extended parts: **9** unique (9 x $3 setup per order with JLC standard PCBA).
+- Extended parts: **4** unique (AP2112K-3.3TRG1, BAT54WS L9, ESP32-C3-WROOM-02-N4, TYPE-C-31-M-12). With JLC **Economic** PCBA
+  each costs about $3 per order (feeder fee); basic parts cost nothing extra.
 - TP1-TP6 are bare test pads on the bottom side, not parts.
+
+## On the board, not assembled by JLC
+
+| Ref | Value | MPN | LCSC | Why |
+|---|---|---|---|---|
+| D2 | PESD5V0S1BA | PESD5V0S1BA | [C2827694](https://jlcpcb.com/partdetail/C2827694) | ESD on the REC wire. Not fitted by default (the wire stays inside the AC) |
+| J1 | AC tap | XH-3A (JST B3B-XH-A compatible) | [C2316](https://jlcpcb.com/partdetail/C2316) | 1=+5V 2=REC 3=GND. Through-hole: hand-soldered (or add it to the JLC BOM) |
+
+To have JLC fit one of them, add its row to the BOM CSV (Comment, Designator, Footprint, LCSC) and its line from
+`fab/ac-rec-tap-board-pos.csv` to the CPL. J1 is through-hole, so that also adds JLC's hand-soldering fee.
 
 ## Antenna variants
 

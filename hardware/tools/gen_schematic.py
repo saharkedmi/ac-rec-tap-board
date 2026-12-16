@@ -165,7 +165,7 @@ def build() -> None:
         pins = pinmaps[lid]
         pin_uuid = "\n".join(f'(pin "{n}" (uuid "{uid(f"pin/{ref}/{n}")}"))' for n in pins)
         is_power = ref.startswith("#")
-        items.append(f'''(symbol (lib_id "{lid}") (at {x} {y} {rot}) (unit 1) (exclude_from_sim no) (in_bom {"no" if is_power or ref.startswith(("TP", "H")) else "yes"}) (on_board {"no" if is_power else "yes"}) (dnp no)
+        items.append(f'''(symbol (lib_id "{lid}") (at {x} {y} {rot}) (unit 1) (exclude_from_sim no) (in_bom {"no" if is_power or ref.startswith(("TP", "H")) else "yes"}) (on_board {"no" if is_power else "yes"}) (dnp {"yes" if extra.get("DNP") else "no"})
 		(uuid "{su}")
 		{" ".join(props)}
 		{pin_uuid}

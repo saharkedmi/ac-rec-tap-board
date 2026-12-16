@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\sahar\\Claude\\ac-rec-tap-board\\hardware\\kicad\\ac-rec-tap-board.kicad_sch")
-		(date "2026-12-16T15:38:21")
+		(date "2026-12-16T16:18:50")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -64,7 +64,7 @@
 				(field
 					(name "LCSC") "C45783")
 				(field
-					(name "Note") "reservoir; inrush limited by U2 soft start")
+					(name "Note") "reservoir")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
 				(field
@@ -89,7 +89,7 @@
 			)
 			(property
 				(name "Note")
-				(value "reservoir; inrush limited by U2 soft start")
+				(value "reservoir")
 			)
 			(property
 				(name "Sheetname")
@@ -178,78 +178,6 @@
 				(tstamps "/")
 			)
 			(tstamps "3b56145a-ab14-5d48-afc1-c5c8ba2f59bb")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C4")
-			(value "2n2")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(fields
-				(field
-					(name "MPN") "0603B222K500NT")
-				(field
-					(name "LCSC") "C1604")
-				(field
-					(name "Note") "CT: ~5.4 ms rise at 5 V")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "MPN")
-				(value "0603B222K500NT")
-			)
-			(property
-				(name "LCSC")
-				(value "C1604")
-			)
-			(property
-				(name "Note")
-				(value "CT: ~5.4 ms rise at 5 V")
-			)
-			(property
-				(name "Sheetname")
-				(value "ac-rec-tap-board")
-			)
-			(property
-				(name "Sheetfile")
-				(value "ac-rec-tap-board.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "38d83538-319c-538b-8af2-6fa20f3c4162")
 			(units
 				(unit
 					(name "A")
@@ -464,15 +392,15 @@
 		)
 		(comp
 			(ref "C9")
-			(value "1u")
+			(value "10u")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "CL05A105KA5NQNC")
+					(name "MPN") "CL05A106MQ5NUNC")
 				(field
-					(name "LCSC") "C52923")
+					(name "LCSC") "C15525")
 				(field
-					(name "Note") "EN delay ~10 ms")
+					(name "Note") "EN delay ~100 ms: clean boot on the AC's slow 5 V ramp (v1 field fix)")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
@@ -489,15 +417,15 @@
 			)
 			(property
 				(name "MPN")
-				(value "CL05A105KA5NQNC")
+				(value "CL05A106MQ5NUNC")
 			)
 			(property
 				(name "LCSC")
-				(value "C52923")
+				(value "C15525")
 			)
 			(property
 				(name "Note")
-				(value "EN delay ~10 ms")
+				(value "EN delay ~100 ms: clean boot on the AC's slow 5 V ramp (v1 field fix)")
 			)
 			(property
 				(name "Sheetname")
@@ -616,7 +544,9 @@
 				(field
 					(name "LCSC") "C2827694")
 				(field
-					(name "Note") "ESD on the wire that leaves the board")
+					(name "DNP") "optional")
+				(field
+					(name "Note") "ESD on the REC wire. Not fitted by default (the wire stays inside the AC)")
 				(field
 					(name "Footprint") "Diode_SMD:D_SOD-323")
 				(field
@@ -640,8 +570,12 @@
 				(value "C2827694")
 			)
 			(property
+				(name "DNP")
+				(value "optional")
+			)
+			(property
 				(name "Note")
-				(value "ESD on the wire that leaves the board")
+				(value "ESD on the REC wire. Not fitted by default (the wire stays inside the AC)")
 			)
 			(property
 				(name "Sheetname")
@@ -650,6 +584,9 @@
 			(property
 				(name "Sheetfile")
 				(value "ac-rec-tap-board.kicad_sch")
+			)
+			(property
+				(name "dnp")
 			)
 			(property
 				(name "ki_keywords")
@@ -813,16 +750,16 @@
 		(comp
 			(ref "D5")
 			(value "green")
-			(footprint "LED_SMD:LED_0603_1608Metric")
+			(footprint "LED_SMD:LED_0805_2012Metric")
 			(fields
 				(field
-					(name "MPN") "KT-0603G")
+					(name "MPN") "KT-0805G")
 				(field
-					(name "LCSC") "C12624")
+					(name "LCSC") "C2297")
 				(field
 					(name "Note") "status LED, GPIO10 high = on")
 				(field
-					(name "Footprint") "LED_SMD:LED_0603_1608Metric")
+					(name "Footprint") "LED_SMD:LED_0805_2012Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -837,11 +774,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "KT-0603G")
+				(value "KT-0805G")
 			)
 			(property
 				(name "LCSC")
-				(value "C12624")
+				(value "C2297")
 			)
 			(property
 				(name "Note")
@@ -892,7 +829,9 @@
 				(field
 					(name "LCSC") "C2316")
 				(field
-					(name "Note") "1=+5V 2=REC 3=GND")
+					(name "DNP") "hand")
+				(field
+					(name "Note") "1=+5V 2=REC 3=GND. Through-hole: hand-soldered (or add it to the JLC BOM)")
 				(field
 					(name "Footprint") "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical")
 				(field
@@ -916,8 +855,12 @@
 				(value "C2316")
 			)
 			(property
+				(name "DNP")
+				(value "hand")
+			)
+			(property
 				(name "Note")
-				(value "1=+5V 2=REC 3=GND")
+				(value "1=+5V 2=REC 3=GND. Through-hole: hand-soldered (or add it to the JLC BOM)")
 			)
 			(property
 				(name "Sheetname")
@@ -926,6 +869,9 @@
 			(property
 				(name "Sheetfile")
 				(value "ac-rec-tap-board.kicad_sch")
+			)
+			(property
+				(name "dnp")
 			)
 			(property
 				(name "ki_keywords")
@@ -1559,13 +1505,15 @@
 		)
 		(comp
 			(ref "R8")
-			(value "1k")
+			(value "100")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "0402WGF1001TCE")
+					(name "MPN") "0402WGF1000TCE")
 				(field
-					(name "LCSC") "C11702")
+					(name "LCSC") "C25076")
+				(field
+					(name "Note") "LED ~2-5 mA")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
@@ -1582,11 +1530,15 @@
 			)
 			(property
 				(name "MPN")
-				(value "0402WGF1001TCE")
+				(value "0402WGF1000TCE")
 			)
 			(property
 				(name "LCSC")
-				(value "C11702")
+				(value "C25076")
+			)
+			(property
+				(name "Note")
+				(value "LED ~2-5 mA")
 			)
 			(property
 				(name "Sheetname")
@@ -2271,159 +2223,6 @@
 			)
 		)
 		(comp
-			(ref "U2")
-			(value "TPS22918DBV")
-			(footprint "Package_TO_SOT_SMD:SOT-23-6")
-			(fields
-				(field
-					(name "MPN") "TPS22918DBVR")
-				(field
-					(name "LCSC") "C131941")
-				(field
-					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "ac-rec-tap-board")
-				(part "TPS22918DBV")
-				(description "5.5V 2A 52mOhm load switch, adjustable rise time (CT) and quick output discharge (QOD), SOT-23-6")
-			)
-			(property
-				(name "MPN")
-				(value "TPS22918DBVR")
-			)
-			(property
-				(name "LCSC")
-				(value "C131941")
-			)
-			(property
-				(name "Sheetname")
-				(value "ac-rec-tap-board")
-			)
-			(property
-				(name "Sheetfile")
-				(value "ac-rec-tap-board.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "high-side power distribution switch")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "SOT?23*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "6509e4a6-407d-5c68-b673-31ee693bacdb")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "6")
-						)
-						(pin
-							(num "5")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U3")
-			(value "APX809-44")
-			(footprint "Package_TO_SOT_SMD:SOT-23")
-			(fields
-				(field
-					(name "MPN") "APX809-44SAG-7 (alt: LM809M3X-4.38)")
-				(field
-					(name "LCSC") "C460663")
-				(field
-					(name "Note") "push-pull active-low RESET, 4.38 V, 240 ms")
-				(field
-					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Power_Supervisor")
-				(part "LM809")
-				(description "Microprocessor Reset (active-low) Circuit, SOT-23")
-			)
-			(property
-				(name "MPN")
-				(value "APX809-44SAG-7 (alt: LM809M3X-4.38)")
-			)
-			(property
-				(name "LCSC")
-				(value "C460663")
-			)
-			(property
-				(name "Note")
-				(value "push-pull active-low RESET, 4.38 V, 240 ms")
-			)
-			(property
-				(name "Sheetname")
-				(value "ac-rec-tap-board")
-			)
-			(property
-				(name "Sheetfile")
-				(value "ac-rec-tap-board.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "reset supervisor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "SOT?23*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "85a437cc-32bd-5799-af49-c438448e71a7")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
 			(ref "U4")
 			(value "AP2112K-3.3")
 			(footprint "Package_TO_SOT_SMD:SOT-23-5")
@@ -2867,44 +2666,6 @@
 			)
 		)
 		(libpart
-			(lib "Power_Supervisor")
-			(part "LM809")
-			(description "Microprocessor Reset (active-low) Circuit, SOT-23")
-			(docs "http://www.ti.com/lit/ds/symlink/lm809.pdf")
-			(footprints
-				(fp "SOT?23*")
-			)
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "LM809")
-				(field
-					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
-				(field
-					(name "Datasheet") "http://www.ti.com/lit/ds/symlink/lm809.pdf")
-				(field
-					(name "Description") "Microprocessor Reset (active-low) Circuit, SOT-23")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "2")
-					(name "~{RESET}")
-					(type "output")
-				)
-				(pin
-					(num "3")
-					(name "VCC")
-					(type "power_in")
-				)
-			)
-		)
-		(libpart
 			(lib "RF_Module")
 			(part "ESP32-C3-WROOM-02")
 			(description "802.11 b/g/n Wi­Fi and Bluetooth 5 module, ESP32­C3 SoC, RISC­V microprocessor, On-board antenna")
@@ -3139,59 +2900,6 @@
 				)
 			)
 		)
-		(libpart
-			(lib "ac-rec-tap-board")
-			(part "TPS22918DBV")
-			(description "5.5V 2A 52mOhm load switch, adjustable rise time (CT) and quick output discharge (QOD), SOT-23-6")
-			(docs "https://www.ti.com/lit/ds/symlink/tps22918.pdf")
-			(footprints
-				(fp "SOT?23*")
-			)
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "TPS22918DBV")
-				(field
-					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
-				(field
-					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tps22918.pdf")
-				(field
-					(name "Description") "5.5V 2A 52mOhm load switch, adjustable rise time (CT) and quick output discharge (QOD), SOT-23-6")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VIN")
-					(type "power_in")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "3")
-					(name "ON")
-					(type "input")
-				)
-				(pin
-					(num "4")
-					(name "CT")
-					(type "output")
-				)
-				(pin
-					(num "5")
-					(name "QOD")
-					(type "open_collector")
-				)
-				(pin
-					(num "6")
-					(name "VOUT")
-					(type "power_out")
-				)
-			)
-		)
 	)
 	(libraries
 		(library
@@ -3205,10 +2913,6 @@
 		(library
 			(logical "Device")
 			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_sym")
-		)
-		(library
-			(logical "Power_Supervisor")
-			(uri "${KICAD10_SYMBOL_DIR}/Power_Supervisor.kicad_sym")
 		)
 		(library
 			(logical "RF_Module")
@@ -3225,10 +2929,6 @@
 		(library
 			(logical "Transistor_FET")
 			(uri "${KICAD10_SYMBOL_DIR}/Transistor_FET.kicad_sym")
-		)
-		(library
-			(logical "ac-rec-tap-board")
-			(uri "${KIPRJMOD}/ac-rec-tap-board.kicad_sym")
 		)
 	)
 	(nets
@@ -3300,43 +3000,20 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "J1")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U2")
-				(pin "1")
-				(pinfunction "VIN_1")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U3")
-				(pin "3")
-				(pinfunction "VCC_3")
-				(pintype "power_in")
-			)
-		)
-		(net
-			(code "3")
-			(name "+5V_SW")
-			(class "Default")
-			(node
 				(ref "D3")
 				(pin "2")
 				(pinfunction "A_2")
 				(pintype "passive")
 			)
 			(node
-				(ref "U2")
-				(pin "6")
-				(pinfunction "VOUT_6")
-				(pintype "power_out")
+				(ref "J1")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
 			)
 		)
 		(net
-			(code "4")
+			(code "3")
 			(name "+5V_SYS")
 			(class "Default")
 			(node
@@ -3370,7 +3047,7 @@
 			)
 		)
 		(net
-			(code "5")
+			(code "4")
 			(name "BOOT")
 			(class "Default")
 			(node
@@ -3387,7 +3064,7 @@
 			)
 		)
 		(net
-			(code "6")
+			(code "5")
 			(name "CC1")
 			(class "Default")
 			(node
@@ -3403,7 +3080,7 @@
 			)
 		)
 		(net
-			(code "7")
+			(code "6")
 			(name "CC2")
 			(class "Default")
 			(node
@@ -3419,23 +3096,7 @@
 			)
 		)
 		(net
-			(code "8")
-			(name "CT")
-			(class "Default")
-			(node
-				(ref "C4")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U2")
-				(pin "4")
-				(pinfunction "CT_4")
-				(pintype "output")
-			)
-		)
-		(net
-			(code "9")
+			(code "7")
 			(name "EN")
 			(class "Default")
 			(node
@@ -3462,7 +3123,7 @@
 			)
 		)
 		(net
-			(code "10")
+			(code "8")
 			(name "GATE")
 			(class "Default")
 			(node
@@ -3483,7 +3144,7 @@
 			)
 		)
 		(net
-			(code "11")
+			(code "9")
 			(name "GND")
 			(class "Default")
 			(node
@@ -3493,11 +3154,6 @@
 			)
 			(node
 				(ref "C2")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C4")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -3615,18 +3271,6 @@
 				(pintype "power_in")
 			)
 			(node
-				(ref "U2")
-				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U3")
-				(pin "1")
-				(pinfunction "GND_1")
-				(pintype "power_in")
-			)
-			(node
 				(ref "U4")
 				(pin "2")
 				(pinfunction "GND_2")
@@ -3634,7 +3278,7 @@
 			)
 		)
 		(net
-			(code "12")
+			(code "10")
 			(name "IO2")
 			(class "Default")
 			(node
@@ -3650,7 +3294,7 @@
 			)
 		)
 		(net
-			(code "13")
+			(code "11")
 			(name "IO8")
 			(class "Default")
 			(node
@@ -3666,7 +3310,7 @@
 			)
 		)
 		(net
-			(code "14")
+			(code "12")
 			(name "LED")
 			(class "Default")
 			(node
@@ -3682,7 +3326,7 @@
 			)
 		)
 		(net
-			(code "15")
+			(code "13")
 			(name "LED_A")
 			(class "Default")
 			(node
@@ -3698,24 +3342,7 @@
 			)
 		)
 		(net
-			(code "16")
-			(name "PWR_EN")
-			(class "Default")
-			(node
-				(ref "U2")
-				(pin "3")
-				(pinfunction "ON_3")
-				(pintype "input")
-			)
-			(node
-				(ref "U3")
-				(pin "2")
-				(pinfunction "~{RESET}_2")
-				(pintype "output")
-			)
-		)
-		(net
-			(code "17")
+			(code "14")
 			(name "REC")
 			(class "Default")
 			(node
@@ -3750,7 +3377,7 @@
 			)
 		)
 		(net
-			(code "18")
+			(code "15")
 			(name "RX")
 			(class "Default")
 			(node
@@ -3772,7 +3399,7 @@
 			)
 		)
 		(net
-			(code "19")
+			(code "16")
 			(name "RXD0")
 			(class "Default")
 			(node
@@ -3789,7 +3416,7 @@
 			)
 		)
 		(net
-			(code "20")
+			(code "17")
 			(name "TX")
 			(class "Default")
 			(node
@@ -3805,7 +3432,7 @@
 			)
 		)
 		(net
-			(code "21")
+			(code "18")
 			(name "TXD0")
 			(class "Default")
 			(node
@@ -3822,7 +3449,7 @@
 			)
 		)
 		(net
-			(code "22")
+			(code "19")
 			(name "USB_DM")
 			(class "Default")
 			(node
@@ -3845,7 +3472,7 @@
 			)
 		)
 		(net
-			(code "23")
+			(code "20")
 			(name "USB_DP")
 			(class "Default")
 			(node
@@ -3868,7 +3495,7 @@
 			)
 		)
 		(net
-			(code "24")
+			(code "21")
 			(name "VBUS")
 			(class "Default")
 			(node
@@ -3903,7 +3530,7 @@
 			)
 		)
 		(net
-			(code "25")
+			(code "22")
 			(name "unconnected-(J2-SBU1-PadA8)")
 			(class "Default")
 			(node
@@ -3914,7 +3541,7 @@
 			)
 		)
 		(net
-			(code "26")
+			(code "23")
 			(name "unconnected-(J2-SBU2-PadB8)")
 			(class "Default")
 			(node
@@ -3925,7 +3552,7 @@
 			)
 		)
 		(net
-			(code "27")
+			(code "24")
 			(name "unconnected-(U1-IO0-Pad18)")
 			(class "Default")
 			(node
@@ -3936,7 +3563,7 @@
 			)
 		)
 		(net
-			(code "28")
+			(code "25")
 			(name "unconnected-(U1-IO1-Pad17)")
 			(class "Default")
 			(node
@@ -3947,7 +3574,7 @@
 			)
 		)
 		(net
-			(code "29")
+			(code "26")
 			(name "unconnected-(U1-IO3-Pad15)")
 			(class "Default")
 			(node
@@ -3958,7 +3585,7 @@
 			)
 		)
 		(net
-			(code "30")
+			(code "27")
 			(name "unconnected-(U1-IO6-Pad5)")
 			(class "Default")
 			(node
@@ -3969,7 +3596,7 @@
 			)
 		)
 		(net
-			(code "31")
+			(code "28")
 			(name "unconnected-(U1-IO7-Pad6)")
 			(class "Default")
 			(node
@@ -3980,18 +3607,7 @@
 			)
 		)
 		(net
-			(code "32")
-			(name "unconnected-(U2-QOD-Pad5)")
-			(class "Default")
-			(node
-				(ref "U2")
-				(pin "5")
-				(pinfunction "QOD_5")
-				(pintype "open_collector+no_connect")
-			)
-		)
-		(net
-			(code "33")
+			(code "29")
 			(name "unconnected-(U4-NC-Pad4)")
 			(class "Default")
 			(node
