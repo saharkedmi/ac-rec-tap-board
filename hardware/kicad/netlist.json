@@ -1,0 +1,481 @@
+{
+ "J1": {
+  "fp": "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
+  "value": "AC tap",
+  "nets": {
+   "1": "+5V_IN",
+   "2": "REC",
+   "3": "GND"
+  },
+  "uuid": "55605edc-77b4-5211-81ee-ac1b5694f00b",
+  "fields": {
+   "MPN": "XH-3A (JST B3B-XH-A compatible)",
+   "LCSC": "C2316",
+   "Note": "1=+5V 2=REC 3=GND"
+  }
+ },
+ "C2": {
+  "fp": "Capacitor_SMD:C_0805_2012Metric",
+  "value": "10u",
+  "nets": {
+   "1": "+5V_IN",
+   "2": "GND"
+  },
+  "uuid": "3b56145a-ab14-5d48-afc1-c5c8ba2f59bb",
+  "fields": {
+   "MPN": "CL21A106KAYNNNE",
+   "LCSC": "C15850"
+  }
+ },
+ "C5": {
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "value": "100n",
+  "nets": {
+   "1": "+5V_IN",
+   "2": "GND"
+  },
+  "uuid": "0b7c5c83-597c-5430-9167-631bae52d891",
+  "fields": {
+   "MPN": "CL05B104KO5NNNC",
+   "LCSC": "C1525"
+  }
+ },
+ "U3": {
+  "fp": "Package_TO_SOT_SMD:SOT-23",
+  "value": "APX809-44",
+  "nets": {
+   "1": "GND",
+   "2": "PWR_EN",
+   "3": "+5V_IN"
+  },
+  "uuid": "85a437cc-32bd-5799-af49-c438448e71a7",
+  "fields": {
+   "MPN": "APX809-44SAG-7 (alt: LM809M3X-4.38)",
+   "LCSC": "C460663",
+   "Note": "push-pull active-low RESET, 4.38 V, 240 ms"
+  }
+ },
+ "U2": {
+  "fp": "Package_TO_SOT_SMD:SOT-23-6",
+  "value": "TPS22918DBV",
+  "nets": {
+   "1": "+5V_IN",
+   "2": "GND",
+   "3": "PWR_EN",
+   "4": "CT",
+   "6": "+5V_SW"
+  },
+  "uuid": "6509e4a6-407d-5c68-b673-31ee693bacdb",
+  "fields": {
+   "MPN": "TPS22918DBVR",
+   "LCSC": "C131941"
+  }
+ },
+ "C4": {
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "value": "2n2",
+  "nets": {
+   "1": "CT",
+   "2": "GND"
+  },
+  "uuid": "38d83538-319c-538b-8af2-6fa20f3c4162",
+  "fields": {
+   "MPN": "0603B222K500NT",
+   "LCSC": "C1604",
+   "Note": "CT: ~5.4 ms rise at 5 V"
+  }
+ },
+ "D3": {
+  "fp": "Diode_SMD:D_SOD-123",
+  "value": "B5819W",
+  "nets": {
+   "1": "+5V_SYS",
+   "2": "+5V_SW"
+  },
+  "uuid": "f00f80b9-a0f3-5e43-a4b0-83414754e762",
+  "fields": {
+   "MPN": "B5819W SL",
+   "LCSC": "C8598"
+  }
+ },
+ "D4": {
+  "fp": "Diode_SMD:D_SOD-123",
+  "value": "B5819W",
+  "nets": {
+   "1": "+5V_SYS",
+   "2": "VBUS"
+  },
+  "uuid": "33bac6a4-7a64-5290-873e-8fe927b6639b",
+  "fields": {
+   "MPN": "B5819W SL",
+   "LCSC": "C8598"
+  }
+ },
+ "C1": {
+  "fp": "Capacitor_SMD:C_0805_2012Metric",
+  "value": "22u",
+  "nets": {
+   "1": "+5V_SYS",
+   "2": "GND"
+  },
+  "uuid": "2566276e-00c6-506e-a0e7-8eb60f2c27e7",
+  "fields": {
+   "MPN": "CL21A226MAQNNNE",
+   "LCSC": "C45783",
+   "Note": "reservoir; inrush limited by U2 soft start"
+  }
+ },
+ "U4": {
+  "fp": "Package_TO_SOT_SMD:SOT-23-5",
+  "value": "AP2112K-3.3",
+  "nets": {
+   "1": "+5V_SYS",
+   "2": "GND",
+   "3": "+5V_SYS",
+   "5": "+3V3"
+  },
+  "uuid": "b93ac0cc-0997-5658-ae0b-8ca91b64115d",
+  "fields": {
+   "MPN": "AP2112K-3.3TRG1",
+   "LCSC": "C23380830",
+   "Note": "600 mA LDO"
+  }
+ },
+ "C6": {
+  "fp": "Capacitor_SMD:C_0805_2012Metric",
+  "value": "10u",
+  "nets": {
+   "1": "+3V3",
+   "2": "GND"
+  },
+  "uuid": "efd3f32a-94f1-58b0-af5c-f9b47a3f70f3",
+  "fields": {
+   "MPN": "CL21A106KAYNNNE",
+   "LCSC": "C15850"
+  }
+ },
+ "C7": {
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "value": "100n",
+  "nets": {
+   "1": "+3V3",
+   "2": "GND"
+  },
+  "uuid": "9ab07347-4259-53d4-92fe-0352c8719c6e",
+  "fields": {
+   "MPN": "CL05B104KO5NNNC",
+   "LCSC": "C1525"
+  }
+ },
+ "J2": {
+  "fp": "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+  "value": "USB-C",
+  "nets": {
+   "A1": "GND",
+   "A12": "GND",
+   "B1": "GND",
+   "B12": "GND",
+   "SH": "GND",
+   "A4": "VBUS",
+   "A9": "VBUS",
+   "B4": "VBUS",
+   "B9": "VBUS",
+   "A5": "CC1",
+   "B5": "CC2",
+   "A6": "USB_DP",
+   "B6": "USB_DP",
+   "A7": "USB_DM",
+   "B7": "USB_DM"
+  },
+  "uuid": "b7273361-5629-5856-a9f0-e6d052864c72",
+  "fields": {
+   "MPN": "HRO TYPE-C-31-M-12",
+   "LCSC": "C165948"
+  }
+ },
+ "R9": {
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "value": "5k1",
+  "nets": {
+   "1": "CC1",
+   "2": "GND"
+  },
+  "uuid": "2fdb2eb5-1e34-5d45-8b81-822dcb38f26a",
+  "fields": {
+   "MPN": "0402WGF5101TCE",
+   "LCSC": "C25905"
+  }
+ },
+ "R10": {
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "value": "5k1",
+  "nets": {
+   "1": "CC2",
+   "2": "GND"
+  },
+  "uuid": "d4fc8fe8-2a84-59a3-ac97-4908aee4b835",
+  "fields": {
+   "MPN": "0402WGF5101TCE",
+   "LCSC": "C25905"
+  }
+ },
+ "U1": {
+  "fp": "ac-rec-tap-board:ESP32-C3-WROOM-02_JLC",
+  "value": "ESP32-C3-WROOM-02-N4",
+  "nets": {
+   "1": "+3V3",
+   "2": "EN",
+   "3": "RX",
+   "4": "TX",
+   "7": "IO8",
+   "8": "BOOT",
+   "9": "GND",
+   "19": "GND",
+   "10": "LED",
+   "11": "RXD0",
+   "12": "TXD0",
+   "13": "USB_DM",
+   "14": "USB_DP",
+   "16": "IO2"
+  },
+  "uuid": "80f1c355-dc5a-5204-9f4a-d9854cb212a8",
+  "fields": {
+   "MPN": "ESP32-C3-WROOM-02-N4 (external antenna: ESP32-C3-WROOM-02U-N4, LCSC C2926676)",
+   "LCSC": "C2934560",
+   "Note": "GPIO4 = remote_receiver, GPIO5 = remote_transmitter"
+  }
+ },
+ "R4": {
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "value": "10k",
+  "nets": {
+   "1": "+3V3",
+   "2": "EN"
+  },
+  "uuid": "bccfb268-df58-5ed1-8f88-5eecf9a982f3",
+  "fields": {
+   "MPN": "0402WGF1002TCE",
+   "LCSC": "C25744"
+  }
+ },
+ "C9": {
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "value": "1u",
+  "nets": {
+   "1": "EN",
+   "2": "GND"
+  },
+  "uuid": "192e379d-5a4c-567b-967a-4120c1a6523d",
+  "fields": {
+   "MPN": "CL05A105KA5NQNC",
+   "LCSC": "C52923",
+   "Note": "EN delay ~10 ms"
+  }
+ },
+ "R5": {
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "value": "10k",
+  "nets": {
+   "1": "+3V3",
+   "2": "IO8"
+  },
+  "uuid": "7da00dc1-d86c-57cb-8bf2-685246e411ff",
+  "fields": {
+   "MPN": "0402WGF1002TCE",
+   "LCSC": "C25744",
+   "Note": "strap: GPIO8 high"
+  }
+ },
+ "R6": {
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "value": "10k",
+  "nets": {
+   "1": "+3V3",
+   "2": "IO2"
+  },
+  "uuid": "0f5fffcf-a5b0-5574-bd15-f2f15ada88a8",
+  "fields": {
+   "MPN": "0402WGF1002TCE",
+   "LCSC": "C25744",
+   "Note": "strap: GPIO2 high"
+  }
+ },
+ "SW1": {
+  "fp": "Button_Switch_SMD:SW_SPST_TS-1088-xR020",
+  "value": "BOOT",
+  "nets": {
+   "1": "BOOT",
+   "2": "GND"
+  },
+  "uuid": "380e92c7-cbcb-5e36-be8c-745a18f74e03",
+  "fields": {
+   "MPN": "TS-1088-AR02016",
+   "LCSC": "C720477",
+   "Note": "hold while plugging USB = download mode"
+  }
+ },
+ "R8": {
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "value": "1k",
+  "nets": {
+   "1": "LED",
+   "2": "LED_A"
+  },
+  "uuid": "19651468-6aac-5fb9-bb47-73e208ac3a2d",
+  "fields": {
+   "MPN": "0402WGF1001TCE",
+   "LCSC": "C11702"
+  }
+ },
+ "D5": {
+  "fp": "LED_SMD:LED_0603_1608Metric",
+  "value": "green",
+  "nets": {
+   "1": "GND",
+   "2": "LED_A"
+  },
+  "uuid": "f3e59304-a4e8-590c-bd74-ef0fa4e6b2b6",
+  "fields": {
+   "MPN": "KT-0603G",
+   "LCSC": "C12624",
+   "Note": "status LED, GPIO10 high = on"
+  }
+ },
+ "D2": {
+  "fp": "Diode_SMD:D_SOD-323",
+  "value": "PESD5V0S1BA",
+  "nets": {
+   "1": "REC",
+   "2": "GND"
+  },
+  "uuid": "ced7b200-2c20-5e59-90da-b8e5b6a76bd0",
+  "fields": {
+   "MPN": "PESD5V0S1BA",
+   "LCSC": "C2827694",
+   "Note": "ESD on the wire that leaves the board"
+  }
+ },
+ "D1": {
+  "fp": "Diode_SMD:D_SOD-323",
+  "value": "BAT54WS",
+  "nets": {
+   "1": "REC",
+   "2": "RX"
+  },
+  "uuid": "8ce6f826-b42b-5a2a-9340-206565138a9a",
+  "fields": {
+   "MPN": "BAT54WS",
+   "LCSC": "C22629",
+   "Note": "cathode on REC: never loads the line"
+  }
+ },
+ "R1": {
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "value": "10k",
+  "nets": {
+   "1": "+3V3",
+   "2": "RX"
+  },
+  "uuid": "fa36d7e4-d1f9-59c1-a052-53b1bcc7dd8a",
+  "fields": {
+   "MPN": "0402WGF1002TCE",
+   "LCSC": "C25744"
+  }
+ },
+ "Q1": {
+  "fp": "Package_TO_SOT_SMD:SOT-23",
+  "value": "2N7002",
+  "nets": {
+   "1": "GATE",
+   "2": "GND",
+   "3": "REC"
+  },
+  "uuid": "7c574f8f-c2e1-5084-8af4-5c76841327b4",
+  "fields": {
+   "MPN": "2N7002",
+   "LCSC": "C8545",
+   "Note": "open-drain injection on REC"
+  }
+ },
+ "R2": {
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "value": "100",
+  "nets": {
+   "1": "GATE",
+   "2": "TX"
+  },
+  "uuid": "e1396578-7651-5b2f-a219-bb00966b69c5",
+  "fields": {
+   "MPN": "0402WGF1000TCE",
+   "LCSC": "C25076"
+  }
+ },
+ "R3": {
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "value": "10k",
+  "nets": {
+   "1": "GATE",
+   "2": "GND"
+  },
+  "uuid": "8e8477df-b09a-5a76-ba77-07864d09a85f",
+  "fields": {
+   "MPN": "0402WGF1002TCE",
+   "LCSC": "C25744",
+   "Note": "Q1 off while the ESP boots"
+  }
+ },
+ "TP1": {
+  "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+  "value": "REC",
+  "nets": {
+   "1": "REC"
+  },
+  "uuid": "02cc745a-d95a-5b67-8cfd-ab34af134aa0",
+  "fields": {}
+ },
+ "TP2": {
+  "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+  "value": "3V3",
+  "nets": {
+   "1": "+3V3"
+  },
+  "uuid": "725a16fe-7d6b-5134-8c7b-a29bb240556f",
+  "fields": {}
+ },
+ "TP3": {
+  "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+  "value": "TXD0",
+  "nets": {
+   "1": "TXD0"
+  },
+  "uuid": "0a6d05f6-5e86-56ca-8b7f-947cd08cf08e",
+  "fields": {}
+ },
+ "TP4": {
+  "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+  "value": "RXD0",
+  "nets": {
+   "1": "RXD0"
+  },
+  "uuid": "a0e45ddc-dfd5-59f3-8036-87c41db796d6",
+  "fields": {}
+ },
+ "TP5": {
+  "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+  "value": "GND",
+  "nets": {
+   "1": "GND"
+  },
+  "uuid": "902fd75e-c827-5c10-863b-2f4ef7236f37",
+  "fields": {}
+ },
+ "TP6": {
+  "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+  "value": "EN",
+  "nets": {
+   "1": "EN"
+  },
+  "uuid": "7b07e43c-df56-5718-aad2-8d5f270d0c40",
+  "fields": {}
+ }
+}
