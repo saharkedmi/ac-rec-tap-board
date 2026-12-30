@@ -1,0 +1,4 @@
+# Built images (published as releases) and the configs of our own home
+build/
+*-room-ac-v2.yaml
+.esphome/

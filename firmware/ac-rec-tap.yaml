@@ -1,0 +1,187 @@
+# AC REC-tap board v2 - universal firmware.
+#
+# One image for every board: the name and the setup network end with the last 6 digits of the board's
+# MAC address, so several boards can live in one home. Contains no Wi-Fi details and no passwords.
+#
+# First setup (no computer needed): power the board, join the open Wi-Fi network "ac-rec-tap-xxxxxx"
+# with a phone, pick the home network. Home Assistant then discovers the board by itself.
+#
+# Board: GPIO4 <- REC through D1 + pull-up, GPIO5 -> Q1 gate (pulls REC low), GPIO10 = green LED.
+
+esphome:
+  name: ac-rec-tap
+  name_add_mac_suffix: true
+  friendly_name: AC
+  project:
+    name: saharkedmi.ac-rec-tap
+    version: "1.0.0"
+  includes:
+    - <driver/usb_serial_jtag.h>
+  on_boot:
+    priority: -100
+    then:
+      - script.execute: factory_test
+
+esp32:
+  board: esp32-c3-devkitm-1
+  variant: esp32c3
+  framework:
+    type: arduino
+
+external_components:
+  - source:
+      type: git
+      url: https://github.com/saharkedmi/esphome-ac-rec-tap
+      ref: main
+      path: esphome/components
+    components: [electra_ac]
+
+dashboard_import:
+  package_import_url: github://saharkedmi/ac-rec-tap-board/firmware/ac-rec-tap.yaml@main
+
+logger:
+  hardware_uart: USB_SERIAL_JTAG
+  level: DEBUG
+
+api:
+  # Home Assistant creates the encryption key by itself when the board is added
+  encryption:
+  # Keep running (and keep the AC state) while Home Assistant is down
+  reboot_timeout: 0s
+  actions:
+    # Optional: show the room temperature on the thermostat card, from any Home Assistant sensor
+    - action: set_room_temperature
+      variables:
+        temperature: float
+      then:
+        - sensor.template.publish:
+            id: room_temperature
+            state: !lambda return temperature;
+
+ota:
+  - platform: esphome
+
+wifi:
+  power_save_mode: none
+  ap: {} # open setup network, only while the board has no Wi-Fi connection
+
+captive_portal:
+
+improv_serial:
+
+globals:
+  - id: factory_test_running
+    type: bool
+    initial_value: "false"
+  - id: factory_test_passed
+    type: bool
+    initial_value: "false"
+
+script:
+  # Tests the whole REC circuit without an AC: Q1 pulls REC low, D1 passes it back to GPIO4.
+  # Runs only on a new board (no saved Wi-Fi) that is connected to a computer, so never inside an AC.
+  - id: factory_test
+    then:
+      - delay: 2s
+      # Blink the LED until the board joins a Wi-Fi network (ESPHome clears this warning when it connects)
+      - lambda: |-
+          if (!wifi::global_wifi_component->has_sta()) {
+            wifi::global_wifi_component->status_set_warning(LOG_STR("waiting for Wi-Fi setup"));
+          }
+      - if:
+          condition:
+            lambda: return !wifi::global_wifi_component->has_sta() && usb_serial_jtag_is_connected();
+          then:
+            - lambda: id(factory_test_running) = true;
+            - repeat:
+                count: 3
+                then:
+                  - remote_transmitter.transmit_raw:
+                      transmitter_id: ac_tx
+                      carrier_frequency: 0Hz
+                      # Not a valid frame of any AC protocol
+                      code: [3000, -1500, 600, -1200, 1200, -600, 600, -600, 1800, -1200, 600]
+                  - delay: 300ms
+            - lambda: id(factory_test_running) = false;
+            # The setup network scans for Wi-Fi: report the strongest network heard (0 = none)
+            - wait_until:
+                condition:
+                  lambda: return !wifi::global_wifi_component->get_scan_result().empty();
+                timeout: 20s
+            - lambda: |-
+                int best = -127;
+                for (const auto &net : wifi::global_wifi_component->get_scan_result()) {
+                  best = std::max(best, (int) net.get_rssi());
+                }
+                ESP_LOGI("factory", "FACTORY_TEST rec=%s wifi=%d version=" ESPHOME_PROJECT_VERSION,
+                         id(factory_test_passed) ? "PASS" : "FAIL", best == -127 ? 0 : best);
+
+remote_receiver:
+  id: ac_rx
+  pin:
+    number: GPIO4
+    inverted: true # REC idles high and goes low during IR marks
+    mode:
+      input: true
+      pullup: true
+  idle: 25ms
+  tolerance: 25%
+  filter: 50us
+  # C3: RMT RAM for RX is 2x48 symbols; one AC frame is 210 symbols, so a bigger software buffer
+  rmt_symbols: 96
+  receive_symbols: 1024
+  # Raw log of every remote press: this is what we need to add support for another AC
+  dump: raw
+  on_raw:
+    then:
+      - lambda: |-
+          if (!id(factory_test_running)) return;
+          static const int32_t want[] = {3000, -1500, 600, -1200, 1200, -600, 600, -600, 1800, -1200, 600};
+          const size_t n = sizeof(want) / sizeof(want[0]);
+          if (x.size() < n) return;
+          for (size_t i = 0; i < n; i++) {
+            if (std::abs(x[i] - want[i]) > 200) return;
+          }
+          id(factory_test_passed) = true;
+
+remote_transmitter:
+  id: ac_tx
+  pin:
+    number: GPIO5
+    inverted: false # HIGH = MOSFET on = REC pulled low (a "mark")
+  carrier_duty_percent: 100% # baseband pulses, no 38 kHz carrier
+  non_blocking: true
+
+climate:
+  - platform: electra_ac
+    id: ac
+    name: "Air conditioner"
+    receiver_id: ac_rx # presses on the original remote update Home Assistant
+    transmitter_id: ac_tx
+    sensor: room_temperature
+
+sensor:
+  - platform: template
+    id: room_temperature
+    internal: true
+    update_interval: never
+  - platform: wifi_signal
+    id: wifi_strength
+    name: "Wi-Fi signal"
+    update_interval: 120s
+  - platform: uptime
+    id: board_uptime
+    name: "Uptime"
+    update_interval: 300s
+
+button:
+  - platform: restart
+    id: restart_button
+    name: "Restart"
+  - platform: factory_reset
+    id: factory_reset_button
+    name: "Factory reset"
+    disabled_by_default: true
+
+status_led:
+  pin: GPIO10

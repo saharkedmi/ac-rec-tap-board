@@ -46,6 +46,7 @@ SuperMini, כל המעגל יושב על לוח אחד עם מודול ESP32-C3 
 | [`hardware/`](hardware/README.md) | סכימה, LAYOUT, קבצי ייצור ל-JLCPCB, BOM, תלת-ממד, והסקריפטים שמייצרים הכול |
 | [`hardware/fab/`](hardware/fab) | Gerber (zip), BOM ו-CPL בפורמט של JLCPCB, לשתי גרסאות האנטנה |
 | [`hardware/BOM.md`](hardware/BOM.md) | רשימת החלקים עם מספרי LCSC, מלאי ומחיר |
+| [`firmware/`](firmware/README.md) | הקושחה האחידה, חיבור הכרטיס ל-Wi-Fi, ותחנה לצריבה ובדיקה של הרבה כרטיסים |
 | [`cable/`](cable/README.md) | הכבל: מה לקנות ואיך מחברים |
 | [`install/`](install/README.md) | מדריך התקנה על המזגן, עם תמונות |
 
