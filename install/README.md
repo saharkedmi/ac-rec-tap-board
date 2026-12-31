@@ -28,14 +28,11 @@
 **קיבלת כרטיס צרוב?** מדלגים לשלב 2. את החיבור ל-Wi-Fi עושים בסוף, לפי [מדריך הקושחה](../firmware/README.md#מה-הלקוח-עושה).
 
 1. מחברים את הלוח למחשב בכבל USB-C. **הכבל של המזגן לא מחובר בשלב הזה.**
-2. צורבים את `esphome/ac-controller.yaml` מהפרויקט הראשי, עם השם והחדר שלך. מתאים גם ESPHome Web
-   וגם ESPHome Dashboard ב-Home Assistant. הגדרת הלוח היא `esp32-c3-devkitm-1`, אותה הגדרה כמו ל-SuperMini.
+2. צורבים את [`firmware/ac-rec-tap.yaml`](../firmware/ac-rec-tap.yaml): `esphome run firmware/ac-rec-tap.yaml`,
+   או דרך ESPHome Dashboard ב-Home Assistant. אין צורך לערוך את הקובץ.
 3. אם הצריבה לא מתחילה: מחזיקים את **BOOT**, מחברים את ה-USB, ועוזבים. כך הלוח נכנס למצב צריבה.
-4. מוסיפים ל-YAML את נורית הסטטוס (לא חובה):
-   ```yaml
-   status_led:
-     pin: GPIO10
-   ```
+4. הנורית הירוקה מהבהבת: הכרטיס מחכה ל-Wi-Fi. מחברים אותו לרשת לפי
+   [מדריך הקושחה](../firmware/README.md#מה-הלקוח-עושה).
 5. בודקים שהלוח עלה לרשת ומופיע ב-Home Assistant. מעכשיו העדכונים עוברים ב-OTA, בלי כבל.
 
 ## שלב 2: פתיחת המזגן
@@ -142,4 +139,4 @@
 | Wi-Fi חלש | מזיזים את קצה האנטנה רחוק ממתכת, או עוברים לגרסת U.FL עם אנטנה חיצונית |
 
 פירוט טכני נוסף, כולל איך מודדים ולמה המעגל בנוי כך:
-[docs/hardware.md בפרויקט הראשי](https://github.com/saharkedmi/esphome-ac-rec-tap/blob/main/docs/hardware.md).
+[מסמך החומרה של האבטיפוס](https://github.com/saharkedmi/esphome-ac-rec-tap/blob/main/docs/hardware.md).

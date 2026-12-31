@@ -31,9 +31,9 @@ esp32:
 external_components:
   - source:
       type: git
-      url: https://github.com/saharkedmi/esphome-ac-rec-tap
+      url: https://github.com/saharkedmi/ac-rec-tap-board
       ref: main
-      path: esphome/components
+      path: components
     components: [electra_ac]
 
 dashboard_import:
